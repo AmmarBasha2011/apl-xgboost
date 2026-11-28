@@ -1,6 +1,6 @@
 # مكتبة xgboost للغة APL
 
-كلمات عربية للغة APL تلف xgboost, xgboost.callback, xgboost.collective, xgboost.compat, xgboost.config, xgboost.core, xgboost.data, xgboost.federated, xgboost.interpret, xgboost.libpath, xgboost.objective, xgboost.plotting, xgboost.sklearn, xgboost.tracker, xgboost.training.
+كلمات عربية للغة APL تلف xgboost.
 
 ## التثبيت
 
@@ -16,10 +16,10 @@
 
 ## الاستخدام
 
-المكتبة بتلف حزمة Python اسمها xgboost، xgboost.callback، xgboost.collective، xgboost.compat، xgboost.config، xgboost.core، xgboost.data، xgboost.federated، xgboost.interpret، xgboost.libpath، xgboost.objective، xgboost.plotting، xgboost.sklearn، xgboost.tracker، xgboost.training، فلازم تكون متسطبة:
+المكتبة بتلف حزمة Python اسمها xgboost، فلازم تكون متسطبة:
 
 ```
-pip install xgboost xgboost.callback xgboost.collective xgboost.compat xgboost.config xgboost.core xgboost.data xgboost.federated xgboost.interpret xgboost.libpath xgboost.objective xgboost.plotting xgboost.sklearn xgboost.tracker xgboost.training
+pip install xgboost
 ```
 
 ## الكلمات اللي بتضيفها
@@ -247,4 +247,4 @@ pip install xgboost xgboost.callback xgboost.collective xgboost.compat xgboost.c
 
 كود الربط والكلمات العربية هنا ملك APL ومترخّص PSF-2.0، زي APL وبايثون.
 
-المكتبة بتستدعي xgboost، xgboost.callback، xgboost.collective، xgboost.compat، xgboost.config، xgboost.core، xgboost.data، xgboost.federated، xgboost.interpret، xgboost.libpath، xgboost.objective، xgboost.plotting، xgboost.sklearn، xgboost.tracker، xgboost.training، والحقوق هناك لأصحابها وبرخصتهم الأصلية. الملف ده مجرد واجهة عربية حواليها.
+المكتبة بتستدعي xgboost، والحقوق هناك لأصحابها وبرخصتهم الأصلية. الملف ده مجرد واجهة عربية حواليها.

@@ -2,26 +2,12 @@
   "name": "xgboost",
   "version": "1.0.0",
   "title": "مكتبة xgboost للغة APL",
-  "description": "كلمات عربية للغة APL تلف xgboost, xgboost.callback, xgboost.collective, xgboost.compat, xgboost.config, xgboost.core, xgboost.data, xgboost.federated, xgboost.interpret, xgboost.libpath, xgboost.objective, xgboost.plotting, xgboost.sklearn, xgboost.tracker, xgboost.training.",
+  "description": "كلمات عربية للغة APL تلف xgboost.",
   "entry": "xgboost_funcs.py",
   "license": "PSF-2.0",
   "python": ">=3.9",
   "requires": [
-    "xgboost",
-    "xgboost.callback",
-    "xgboost.collective",
-    "xgboost.compat",
-    "xgboost.config",
-    "xgboost.core",
-    "xgboost.data",
-    "xgboost.federated",
-    "xgboost.interpret",
-    "xgboost.libpath",
-    "xgboost.objective",
-    "xgboost.plotting",
-    "xgboost.sklearn",
-    "xgboost.tracker",
-    "xgboost.training"
+    "xgboost"
   ],
   "keywords": [
     "apl",
