@@ -99,7 +99,6 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_سكليرن_XGB_ريجريسور_ضبط_بريديكت_ريكويست": "xgboost.sklearn.XGBRegressor.set_predict_request",
     "إكس_جي_بوست_سكليرن_XGB_ريجريسور_ضبط_سكور_ريكويست": "xgboost.sklearn.XGBRegressor.set_score_request",
     "إكس_جي_بوست_سكليرن_XGB_ريجريسور_ضبط_فيت_ريكويست": "xgboost.sklearn.XGBRegressor.set_fit_request",
-    "إكس_جي_بوست_سكليرن_XGB_ريجريسور_ميكس_ين": "xgboost.sklearn.XGBRegressorMixIn",
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير": "xgboost.sklearn.XGBClassifier",
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_بريديكت": "xgboost.sklearn.XGBClassifier.predict",
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_بريديكت_بروبا": "xgboost.sklearn.XGBClassifier.predict_proba",
@@ -108,7 +107,6 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_ضبط_سكور_ريكويست": "xgboost.sklearn.XGBClassifier.set_score_request",
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_ضبط_فيت_ريكويست": "xgboost.sklearn.XGBClassifier.set_fit_request",
     "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_فيت": "xgboost.sklearn.XGBClassifier.fit",
-    "إكس_جي_بوست_سكليرن_XGB_كلاسيفير_ميكس_ين": "xgboost.sklearn.XGBClassifierMixIn",
     "إكس_جي_بوست_سكليرن_XGB_موديل": "xgboost.sklearn.XGBModel",
     "إكس_جي_بوست_سكليرن_XGB_موديل_ابلي": "xgboost.sklearn.XGBModel.apply",
     "إكس_جي_بوست_سكليرن_XGB_موديل_بريديكت": "xgboost.sklearn.XGBModel.predict",
@@ -186,9 +184,6 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_كور_بيانات_تكرار_ريريس": "xgboost.core.DataIter.reraise",
     "إكس_جي_بوست_كور_بيانات_تكرار_ريسيت": "xgboost.core.DataIter.reset",
     "إكس_جي_بوست_كور_ريكوير_كيورد_ارجس": "xgboost.core.require_keyword_args",
-    "إكس_جي_بوست_كور_سينجل_باتش_ينتيرنال_تكرار": "xgboost.core.SingleBatchInternalIter",
-    "إكس_جي_بوست_كور_سينجل_باتش_ينتيرنال_تكرار_التالي": "xgboost.core.SingleBatchInternalIter.next",
-    "إكس_جي_بوست_كور_سينجل_باتش_ينتيرنال_تكرار_ريسيت": "xgboost.core.SingleBatchInternalIter.reset",
     "إكس_جي_بوست_كور_ك_اري": "xgboost.core.c_array",
     "إكس_جي_بوست_كور_كتيبيس_2_بوفير": "xgboost.core.ctypes2buffer",
     "إكس_جي_بوست_كور_كتيبيس_2_نومبي": "xgboost.core.ctypes2numpy",
@@ -196,7 +191,6 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_كور_يكست_ميم_كوانتيل_D_ماتريكس": "xgboost.core.ExtMemQuantileDMatrix",
     "إكس_جي_بوست_كوليكتيف_إعداد": "xgboost.collective.Config",
     "إكس_جي_بوست_كوليكتيف_إعداد_جلب_كوم_إعداد": "xgboost.collective.Config.get_comm_config",
-    "إكس_جي_بوست_كوليكتيف_إعداد_حدّث_وركير_ارجس": "xgboost.collective.Config.update_worker_args",
     "إكس_جي_بوست_كوليكتيف_الريدوك": "xgboost.collective.allreduce",
     "إكس_جي_بوست_كوليكتيف_برودكاست": "xgboost.collective.broadcast",
     "إكس_جي_بوست_كوليكتيف_جلب_بروسيسور_اسم": "xgboost.collective.get_processor_name",
@@ -219,7 +213,6 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_وبجيكتيف_تري_وبجيكتيف": "xgboost.objective.TreeObjective",
     "إكس_جي_بوست_وبجيكتيف_تري_وبجيكتيف_قسّم_جراد": "xgboost.objective.TreeObjective.split_grad",
     "إكس_جي_بوست_وبجيكتيف_وبجيكتيف": "xgboost.objective.Objective",
-    "إكس_جي_بوست_ينتيربريت_شاب_قيم": "xgboost.interpret.shap_values",
 }
 
 XGBOOST_CONSTS = {
