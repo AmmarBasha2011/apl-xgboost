@@ -1,10 +1,9 @@
 """مولّد تلقائياً — مكتبة xgboost لـ APL.
 
-التعزيز التدرجي للأشجار.
+مكتبة xgboost للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية xgboost، وتُرجم كل اسم إلى مسار
-Python كامل. كل عنصر يشير إلى كائن Python حقيقي فريد لا تغطّيه مكتبة أخرى،
-والأسماء فريدة عبر كل مكتبات APL ونواة اللغة.
+Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
 """
 
 import re
@@ -26,6 +25,9 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_بيانات_ديسباتش_بروكسي_ضبط_بيانات": "xgboost.data.dispatch_proxy_set_data",
     "إكس_جي_بوست_بيانات_ديسباتش_بيانات_باكيند": "xgboost.data.dispatch_data_backend",
     "إكس_جي_بوست_بيانات_ديسباتش_ميتا_باكيند": "xgboost.data.dispatch_meta_backend",
+    "إكس_بيانات_سينجل_باتش_ينتيرنال_تكرار": "xgboost.data.SingleBatchInternalIter",
+    "إكس_بيانات_سينجل_باتش_ينتيرنال_تكرار_التالي": "xgboost.data.SingleBatchInternalIter.next",
+    "إكس_بيانات_سينجل_باتش_ينتيرنال_تكرار_ريسيت": "xgboost.data.SingleBatchInternalIter.reset",
     "إكس_جي_بوست_بيانات_كودف_ترانسفورميد": "xgboost.data.CudfTransformed",
     "إكس_جي_بوست_بيانات_هل_با_يكست_دتيب": "xgboost.data.is_pa_ext_dtype",
     "إكس_جي_بوست_بيانات_هل_با_يكست_كاتيجوريكال_دتيب": "xgboost.data.is_pa_ext_categorical_dtype",
@@ -72,6 +74,48 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_رد_نداء_يفالواتيون_مونيتور": "xgboost.callback.EvaluationMonitor",
     "إكس_جي_بوست_رد_نداء_يفالواتيون_مونيتور_بعد_ترينينج": "xgboost.callback.EvaluationMonitor.after_training",
     "إكس_جي_بوست_رد_نداء_يفالواتيون_مونيتور_بعد_يتيراتيون": "xgboost.callback.EvaluationMonitor.after_iteration",
+    "إكس_سبارك_بارامس_يملك_أساس_مارجين_كول": "xgboost.spark.params.HasBaseMarginCol",
+    "إكس_سبارك_بارامس_يملك_اربيتراري_بارامس_قاموس": "xgboost.spark.params.HasArbitraryParamsDict",
+    "إكس_سبارك_بارامس_يملك_فيتوريس_كولس": "xgboost.spark.params.HasFeaturesCols",
+    "إكس_سبارك_بارامس_يملك_كونتريب_بريديكتيون_كول": "xgboost.spark.params.HasContribPredictionCol",
+    "إكس_سبارك_بارامس_يملك_كويري_يد_كول": "xgboost.spark.params.HasQueryIdCol",
+    "إكس_سبارك_بارامس_يملك_ينابل_سبارس_بيانات_وبتيم": "xgboost.spark.params.HasEnableSparseDataOptim",
+    "إكس_سبارك_بيانات_إنشاء_دماتريكس_فروم_بارتيتيونس": "xgboost.spark.data.create_dmatrix_from_partitions",
+    "إكس_سبارك_بيانات_الياس": "xgboost.spark.data.Alias",
+    "إكس_سبارك_بيانات_بريد_كونتريبس": "xgboost.spark.data.pred_contribs",
+    "إكس_سبارك_بيانات_جزء_تكرار": "xgboost.spark.data.PartIter",
+    "إكس_سبارك_بيانات_جزء_تكرار_التالي": "xgboost.spark.data.PartIter.next",
+    "إكس_سبارك_بيانات_جزء_تكرار_ريسيت": "xgboost.spark.data.PartIter.reset",
+    "إكس_سبارك_بيانات_ذاكرة_مؤقتة_بارتيتيونس": "xgboost.spark.data.cache_partitions",
+    "إكس_سبارك_بيانات_ستاك_سيريس": "xgboost.spark.data.stack_series",
+    "إكس_سبارك_بيانات_كونكات_ور_لاشيء": "xgboost.spark.data.concat_or_none",
+    "إكس_سبارك_بيانات_ماك_قدم": "xgboost.spark.data.make_qdm",
+    "إكس_سبارك_سوماري_XG_بوست_ترينينج_سوماري": "xgboost.spark.summary.XGBoostTrainingSummary",
+    "إكس_سبارك_سوماري_XG_بوست_ترينينج_سوماري_فروم_ميتريكس": "xgboost.spark.summary.XGBoostTrainingSummary.from_metrics",
+    "إكس_سبارك_كور_بريد": "xgboost.spark.core.Pred",
+    "إكس_سبارك_كور_سبارك_XGB_ريدير": "xgboost.spark.core.SparkXGBReader",
+    "إكس_سبارك_كور_سبارك_XGB_ريدير_حمّل": "xgboost.spark.core.SparkXGBReader.load",
+    "إكس_سبارك_كور_سبارك_XGB_موديل_ريدير": "xgboost.spark.core.SparkXGBModelReader",
+    "إكس_سبارك_كور_سبارك_XGB_موديل_ريدير_حمّل": "xgboost.spark.core.SparkXGBModelReader.load",
+    "إكس_سبارك_كور_سبارك_XGB_موديل_وريتير": "xgboost.spark.core.SparkXGBModelWriter",
+    "إكس_سبارك_كور_سبارك_XGB_موديل_وريتير_ساف_يمبل": "xgboost.spark.core.SparkXGBModelWriter.saveImpl",
+    "إكس_سبارك_كور_سبارك_XGB_وريتير": "xgboost.spark.core.SparkXGBWriter",
+    "إكس_سبارك_كور_سبارك_XGB_وريتير_ساف_يمبل": "xgboost.spark.core.SparkXGBWriter.saveImpl",
+    "إكس_سبارك_كور_فيتور_بروب": "xgboost.spark.core.FeatureProp",
+    "إكس_سبارك_وتيلس_جلب_كلاس_اسم": "xgboost.spark.utils.get_class_name",
+    "إكس_سبارك_وتيلس_جلب_لوجير": "xgboost.spark.utils.get_logger",
+    "إكس_سبارك_وتيلس_جلب_لوجير_ليفيل": "xgboost.spark.utils.get_logger_level",
+    "إكس_سبارك_وتيلس_ديسيرياليز_بوستير": "xgboost.spark.utils.deserialize_booster",
+    "إكس_سبارك_وتيلس_ديسيرياليز_كسجب_موديل": "xgboost.spark.utils.deserialize_xgb_model",
+    "إكس_سبارك_وتيلس_سيرياليز_بوستير": "xgboost.spark.utils.serialize_booster",
+    "إكس_سبارك_وتيلس_كومونيكاتور_كونتيكست": "xgboost.spark.utils.CommunicatorContext",
+    "إكس_سبارك_وتيلس_وس_كودا": "xgboost.spark.utils.use_cuda",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_رانكير": "xgboost.spark.estimator.SparkXGBRanker",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_رانكير_موديل": "xgboost.spark.estimator.SparkXGBRankerModel",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_ريجريسور": "xgboost.spark.estimator.SparkXGBRegressor",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_ريجريسور_موديل": "xgboost.spark.estimator.SparkXGBRegressorModel",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_كلاسيفير": "xgboost.spark.estimator.SparkXGBClassifier",
+    "إكس_سبارك_يستيماتور_سبارك_XGB_كلاسيفير_موديل": "xgboost.spark.estimator.SparkXGBClassifierModel",
     "إكس_جي_بوست_سكليرن_XGBRF_ريجريسور": "xgboost.sklearn.XGBRFRegressor",
     "إكس_جي_بوست_سكليرن_XGBRF_ريجريسور_جلب_كسجب_بارامس": "xgboost.sklearn.XGBRFRegressor.get_xgb_params",
     "إكس_جي_بوست_سكليرن_XGBRF_ريجريسور_جلب_نوم_بوستينج_راوندس": "xgboost.sklearn.XGBRFRegressor.get_num_boosting_rounds",
@@ -128,6 +172,7 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_فيديراتيد_شغّل_فيديراتيد_سيرفير": "xgboost.federated.run_federated_server",
     "إكس_جي_بوست_فيديراتيد_فيديراتيد_تراكير": "xgboost.federated.FederatedTracker",
     "إكس_جي_بوست_كور_D_ماتريكس": "xgboost.core.DMatrix",
+    "إكس_كور_D_ماتريكس_بيانات_قسّم_نمط": "xgboost.core.DMatrix.data_split_mode",
     "إكس_جي_بوست_كور_D_ماتريكس_جلب_أساس_مارجين": "xgboost.core.DMatrix.get_base_margin",
     "إكس_جي_بوست_كور_D_ماتريكس_جلب_بيانات": "xgboost.core.DMatrix.get_data",
     "إكس_جي_بوست_كور_D_ماتريكس_جلب_جمّع": "xgboost.core.DMatrix.get_group",
@@ -150,6 +195,7 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_كور_D_ماتريكس_نوم_رو": "xgboost.core.DMatrix.num_row",
     "إكس_جي_بوست_كور_D_ماتريكس_نوم_كول": "xgboost.core.DMatrix.num_col",
     "إكس_جي_بوست_كور_D_ماتريكس_نوم_نونميسينج": "xgboost.core.DMatrix.num_nonmissing",
+    "إكس_كور_XG_بوست_خطأ": "xgboost.core.XGBoostError",
     "إكس_جي_بوست_كور_بوستير": "xgboost.core.Booster",
     "إكس_جي_بوست_كور_بوستير_اتر": "xgboost.core.Booster.attr",
     "إكس_جي_بوست_كور_بوستير_اتريبوتيس": "xgboost.core.Booster.attributes",
@@ -183,11 +229,16 @@ XGBOOST_FUNCS = {
     "إكس_جي_بوست_كور_بيانات_تكرار_جلب_كالباكس": "xgboost.core.DataIter.get_callbacks",
     "إكس_جي_بوست_كور_بيانات_تكرار_ريريس": "xgboost.core.DataIter.reraise",
     "إكس_جي_بوست_كور_بيانات_تكرار_ريسيت": "xgboost.core.DataIter.reset",
+    "إكس_كور_بيانات_قسّم_نمط": "xgboost.core.DataSplitMode",
     "إكس_جي_بوست_كور_ريكوير_كيورد_ارجس": "xgboost.core.require_keyword_args",
+    "إكس_كور_فروم_بيستر_إلى_كستر": "xgboost.core.from_pystr_to_cstr",
+    "إكس_كور_فروم_كستر_إلى_بيستر": "xgboost.core.from_cstr_to_pystr",
     "إكس_جي_بوست_كور_ك_اري": "xgboost.core.c_array",
+    "إكس_كور_ك_نص": "xgboost.core.c_str",
     "إكس_جي_بوست_كور_كتيبيس_2_بوفير": "xgboost.core.ctypes2buffer",
     "إكس_جي_بوست_كور_كتيبيس_2_نومبي": "xgboost.core.ctypes2numpy",
     "إكس_جي_بوست_كور_كوانتيل_D_ماتريكس": "xgboost.core.QuantileDMatrix",
+    "إكس_كور_ماك_جكارجس": "xgboost.core.make_jcargs",
     "إكس_جي_بوست_كور_يكست_ميم_كوانتيل_D_ماتريكس": "xgboost.core.ExtMemQuantileDMatrix",
     "إكس_جي_بوست_كوليكتيف_إعداد": "xgboost.collective.Config",
     "إكس_جي_بوست_كوليكتيف_إعداد_جلب_كوم_إعداد": "xgboost.collective.Config.get_comm_config",
@@ -220,10 +271,13 @@ XGBOOST_CONSTS = {
     "إكس_جي_بوست_بيانات_TYPE_تشيكينج": "xgboost.data.TYPE_CHECKING",
     "إكس_جي_بوست_ترينينج_TYPE_تشيكينج": "xgboost.training.TYPE_CHECKING",
     "إكس_جي_بوست_ترينينج_سكليرن_ينستاليد": "xgboost.training.SKLEARN_INSTALLED",
+    "إكس_سبارك_كور_افتراضي_N_يستيماتورس": "xgboost.spark.core.DEFAULT_N_ESTIMATORS",
     "إكس_جي_بوست_سكليرن_CAT_T": "xgboost.sklearn.CAT_T",
     "إكس_جي_بوست_سكليرن_افتراضي_N_يستيماتورس": "xgboost.sklearn.DEFAULT_N_ESTIMATORS",
     "إكس_جي_بوست_سكليرن_سكليرن_ينستاليد": "xgboost.sklearn.SKLEARN_INSTALLED",
     "إكس_جي_بوست_كور_TYPE_تشيكينج": "xgboost.core.TYPE_CHECKING",
+    "إكس_كور_بيانات_قسّم_نمط_COL": "xgboost.core.DataSplitMode.COL",
+    "إكس_كور_بيانات_قسّم_نمط_ROW": "xgboost.core.DataSplitMode.ROW",
     "إكس_جي_بوست_كوليكتيف_وب_MAX": "xgboost.collective.Op.MAX",
     "إكس_جي_بوست_كوليكتيف_وب_MIN": "xgboost.collective.Op.MIN",
     "إكس_جي_بوست_كوليكتيف_وب_SUM": "xgboost.collective.Op.SUM",
@@ -235,12 +289,12 @@ XGBOOST_CONSTS = {
     "إكس_جي_بوست_وبجيكتيف_TYPE_تشيكينج": "xgboost.objective.TYPE_CHECKING",
 }
 
-IMPORT_MODULES = ['xgboost', 'xgboost.callback', 'xgboost.collective', 'xgboost.compat', 'xgboost.config', 'xgboost.core', 'xgboost.data', 'xgboost.federated', 'xgboost.interpret', 'xgboost.libpath', 'xgboost.objective', 'xgboost.plotting', 'xgboost.sklearn', 'xgboost.tracker', 'xgboost.training']
+IMPORT_MODULES = ['xgboost', 'xgboost.callback', 'xgboost.collective', 'xgboost.compat', 'xgboost.config', 'xgboost.core', 'xgboost.data', 'xgboost.federated', 'xgboost.libpath', 'xgboost.objective', 'xgboost.plotting', 'xgboost.sklearn', 'xgboost.spark.core', 'xgboost.spark.data', 'xgboost.spark.estimator', 'xgboost.spark.params', 'xgboost.spark.summary', 'xgboost.spark.utils', 'xgboost.tracker', 'xgboost.training']
 IMPORT_CHECK = r"(?<![\w.])(?:xgboost)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 XGBOOST_HELP = [
-    "# xgboost - التعزيز التدرجي للأشجار",
+    "# xgboost - مكتبة xgboost للغة APL",
 ]
 
 _XGBOOST_TOKEN = re.compile(
