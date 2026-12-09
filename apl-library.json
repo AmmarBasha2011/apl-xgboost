@@ -1,18 +1,19 @@
 {
-  "name": "xgboost",
-  "version": "1.0.0",
-  "title": "مكتبة xgboost للغة APL",
-  "description": "كلمات عربية للغة APL تلف xgboost.",
-  "entry": "xgboost_funcs.py",
-  "license": "PSF-2.0",
-  "python": ">=3.9",
-  "requires": [
-    "xgboost"
-  ],
-  "keywords": [
-    "apl",
-    "arabic",
-    "xgboost"
-  ],
-  "homepage": "https://github.com/AmmarBasha2011/apl-xgboost"
+ "name": "xgboost",
+ "version": "1.0.0",
+ "title": "مكتبة xgboost للغة APL",
+ "description": "كلمات عربية للغة APL تلف xgboost.",
+ "entry": "xgboost_funcs.py",
+ "license": "PSF-2.0",
+ "python": ">=3.9",
+ "requires": [
+  "xgboost"
+ ],
+ "keywords": [
+  "apl",
+  "arabic",
+  "xgboost"
+ ],
+ "homepage": "https://github.com/AmmarBasha2011/apl-xgboost",
+ "package": "xgboost"
 }
